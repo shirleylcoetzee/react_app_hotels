@@ -25,6 +25,7 @@ interface ProjectListProps {
         <div key={project.id} className="cols-sm">
           {project === projectBeingEdited ? (
             <ProjectForm
+              project={project}
               onSave={onSave}
               onCancel={cancelEditing} />
           ) : (

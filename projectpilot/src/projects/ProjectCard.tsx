@@ -1,7 +1,7 @@
 import { Project } from './Project';
 
-function formatDescription(description: string): string {
-  return description.substring(0, 60) + '...';
+function formatHotelDescription(hotelDescription: string): string {
+  return hotelDescription.substring(0, 60) + '...';
 }
 
 interface ProjectCardProps {
@@ -18,13 +18,16 @@ function ProjectCard(props: ProjectCardProps) {
   };
   return (
     <div className="card">
-      <img src={project.imageUrl} alt={project.name} />
+      <img src={project.imageUrl} alt={project.hotelName} />
       <section className="section dark">
         <h5 className="strong">
-          <strong>{project.name}</strong>
+          <strong>{project.hotelName}</strong>
         </h5>
-        <p>{formatDescription(project.description)}</p>
-        <p>Per night : {project.budget.toLocaleString()}</p>
+        <p>{formatHotelDescription(project.hotelDescription)}</p>
+        <p>Pax : {project.pax}</p>
+        <p>Start : {project.startDate.toLocaleDateString()}</p>
+        <p>End : {project.endDate.toLocaleDateString()}</p>
+        <p>Per night : {project.pricePerNight.toLocaleString()}</p>
         <button className=" bordered"
           onClick={() => {
             handleEditClick(project);

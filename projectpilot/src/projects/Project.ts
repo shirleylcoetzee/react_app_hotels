@@ -1,27 +1,41 @@
+export interface ProjectInitializer {
+  id?: number;
+  hotelName?: string;
+  hotelDescription?: string;
+  imageUrl?: string;
+  pax?: number;
+  startDate?: Date | string;
+  endDate?: Date | string;
+  pricePerNight?: number;
+  isPaid?: boolean;
+}
+
 export class Project {
   id: number | undefined;
-  name: string = '';
-  description: string = '';
+  hotelName: string = '';
+  hotelDescription: string = '';
   imageUrl: string = '';
-  contractTypeId: number | undefined;
-  contractSignedOn: Date = new Date();
-  budget: number = 0;
-  isActive: boolean = false;
+  pax: number = 0;
+  startDate: Date = new Date();
+  endDate: Date = new Date();
+  pricePerNight: number = 0;
+  isPaid: boolean = false;
   get isNew(): boolean {
     return this.id === undefined;
   }
 
-  constructor(initializer?: any) {
+  constructor(initializer?: ProjectInitializer) {
     if (!initializer) return;
     if (initializer.id) this.id = initializer.id;
-    if (initializer.name) this.name = initializer.name;
-    if (initializer.description) this.description = initializer.description;
+    if (initializer.hotelName) this.hotelName = initializer.hotelName;
+    if (initializer.hotelDescription)
+      this.hotelDescription = initializer.hotelDescription;
     if (initializer.imageUrl) this.imageUrl = initializer.imageUrl;
-    if (initializer.contractTypeId)
-      this.contractTypeId = initializer.contractTypeId;
-    if (initializer.contractSignedOn)
-      this.contractSignedOn = new Date(initializer.contractSignedOn);
-    if (initializer.budget) this.budget = initializer.budget;
-    if (initializer.isActive) this.isActive = initializer.isActive;
+    if (initializer.pax) this.pax = initializer.pax;
+    if (initializer.startDate)
+      this.startDate = new Date(initializer.startDate);
+    if (initializer.endDate) this.endDate = new Date(initializer.endDate);
+    if (initializer.pricePerNight) this.pricePerNight = initializer.pricePerNight;
+    if (initializer.isPaid) this.isPaid = initializer.isPaid;
   }
 }

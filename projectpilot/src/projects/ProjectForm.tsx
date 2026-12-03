@@ -2,27 +2,37 @@ import { Project } from './Project';
 import type { SyntheticEvent } from 'react';
 
 interface ProjectFormProps {
+  project: Project;
   onSave: (project: Project) => void;
   onCancel: () => void;
 }
 
-function ProjectForm({ onSave, onCancel }: ProjectFormProps) {
+function ProjectForm({ project, onSave, onCancel }: ProjectFormProps) {
   const handleSubmit = (event: SyntheticEvent) => {
     event.preventDefault();
-    onSave(new Project({ name: 'Updated Project' }));
+    onSave(
+      new Project({
+        hotelName: project.hotelName,
+        hotelDescription: project.hotelDescription,
+      })
+    );
   };
 return (
     <form className="input-group vertical"
       onSubmit={handleSubmit}
     >
-      <label htmlFor="name">Project Name</label>
-      <input type="text" name="name" placeholder="enter name" />
-      <label htmlFor="description">Project Description</label>
-      <textarea name="description" placeholder="enter description" />
-      <label htmlFor="budget">Project Budget</label>
-      <input type="number" name="budget" placeholder="enter budget" />
-      <label htmlFor="isActive">Active?</label>
-      <input type="checkbox" name="isActive" />
+      <h3>{project.hotelName}</h3>
+      <p>{project.hotelDescription}</p>
+      <label htmlFor="pax">Pax</label>
+      <input type="number" name="pax" placeholder="enter pax" />
+      <label htmlFor="startDate">Start Date</label>
+      <input type="date" name="startDate" placeholder="enter start date" />
+      <label htmlFor="endDate">End Date</label>
+      <input type="date" name="endDate" placeholder="enter end date" />
+      <label htmlFor="pricePerNight">Price Per Night</label>
+      <input type="number" name="pricePerNight" placeholder="enter price per night" />
+      <label htmlFor="isPaid">Paid?</label>
+      <input type="checkbox" name="isPaid" />
       <div className="input-group">
         <button className="primary bordered medium">Save</button>
         <span />
